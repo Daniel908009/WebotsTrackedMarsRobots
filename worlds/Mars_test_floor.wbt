@@ -19,9 +19,9 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.23933077567877267 -0.08757552095962542 0.9669805106317537 3.7462774448552727
-  position 23.59603925838714 17.076913876199907 18.165705227172772
-  follow "Tracked Rover 1"
+  orientation 0.13466621136949494 0.06888730748258583 -0.9884935762983927 2.337091858968105
+  position 3.654598386026518 3.9827526170832432 2.5831928138849474
+  follow "Spirit:mainBody"
 }
 TexturedBackground {
   texture "mars"
@@ -118,12 +118,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.7553809355600475 -0.46335626948381686 0.4633579714674909 1.8477241425721473
+          rotation 0.9801402180460073 0.14022305179859723 -0.14022356689591517 1.5908582920075471
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.7553809355600475 -0.46335626948381686 0.4633579714674909 1.8477241425721473
+          rotation 0.9801402180460073 0.14022305179859723 -0.14022356689591517 1.5908582920075471
           radius 0.3
         }
         Shape {
@@ -155,12 +155,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.30320085964805515 -0.6738196729048669 0.6738221479849549 2.552813153924657
+          rotation 0.7979215670531858 -0.42621581287101196 0.426217378446833 1.7946515961048215
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.30320085964805515 -0.6738196729048669 0.6738221479849549 2.552813153924657
+          rotation 0.7979215670531858 -0.42621581287101196 0.426217378446833 1.7946515961048215
           radius 0.3
         }
         Shape {
@@ -298,12 +298,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.8555165785671635 -0.36612183700836576 0.36612318181501985 1.7262202491762506
+          rotation 0.7631126693352613 -0.45697785492390786 0.45697953346857445 1.8379151293424119
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.8555165785671635 -0.36612183700836576 0.36612318181501985 1.7262202491762506
+          rotation 0.7631126693352613 -0.45697785492390786 0.45697953346857445 1.8379151293424119
           radius 0.3
         }
         Shape {
@@ -335,12 +335,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.6917095728619815 -0.510654458072856 0.5106563338111186 1.9313156473270081
+          rotation 0.9825404064369961 -0.13155649463477828 0.13155697791463572 1.5884128986742723
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.6917095728619815 -0.510654458072856 0.5106563338111186 1.9313156473270081
+          rotation 0.9825404064369961 -0.13155649463477828 0.13155697791463572 1.5884128986742723
           radius 0.3
         }
         Shape {
@@ -407,7 +407,7 @@ Robot {
   supervisor TRUE
 }
 DEF TemplateRock Solid {
-  translation 6 0 0
+  translation 6 0 -0.03
   children [
     Shape {
       appearance PBRAppearance {
@@ -429,16 +429,389 @@ DEF TemplateRock Solid {
   }
 }
 Robot {
-  translation -0.173163 -0.586437 1.83
+  translation -0.173163 -0.586437 0.91
   children [
+    Solid {
+      rotation 1 0 0 1.5708
+      children [
+        Solid {
+          translation -0.531621 -0.256909 0.830468
+          rotation -0.2505620682052593 0.9351132545462785 0.2505630682055316 1.6378353071795866
+          children [
+            Pose {
+              translation 0 -0.00830075 -0.585622
+              rotation 1 0 0 0.5235989999999997
+              children [
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                  }
+                  endPoint Solid {
+                    translation 0 0 0.23
+                    rotation 1 0 0 0
+                    children [
+                      Pose {
+                        translation -0.11 -0.0526797 0.48124
+                        rotation 2.2710799999995722e-07 -0.9999999999998117 -5.700709999998926e-07 1.5708
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 0 1
+                            }
+                            endPoint Solid {
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    metalness 0
+                                  }
+                                  geometry Cylinder {
+                                    height 0.1
+                                    radius 0.19
+                                  }
+                                }
+                              ]
+                              name "solid(1)"
+                              boundingObject Cylinder {
+                                height 0.1
+                                radius 0.19
+                              }
+                              physics Physics {
+                                mass 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                      Pose {
+                        translation -0.11 -0.0526794 -0.56876
+                        rotation 2.2710799999995722e-07 -0.9999999999998117 -5.700709999998926e-07 1.5708
+                        children [
+                          Hinge2Joint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                            }
+                            jointParameters2 JointParameters {
+                            }
+                            endPoint Solid {
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    metalness 0
+                                  }
+                                  geometry Cylinder {
+                                    height 0.1
+                                    radius 0.19
+                                  }
+                                }
+                              ]
+                              boundingObject Cylinder {
+                                height 0.1
+                                radius 0.19
+                              }
+                              physics Physics {
+                                mass 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          height 1.2
+                          radius 0.05
+                        }
+                      }
+                    ]
+                    boundingObject Cylinder {
+                      height 1.2
+                      radius 0.05
+                    }
+                    physics Physics {
+                    }
+                  }
+                }
+              ]
+            }
+            Shape {
+              appearance PBRAppearance {
+                metalness 0
+              }
+              geometry Cylinder {
+                height 1.2
+                radius 0.05
+              }
+            }
+          ]
+          name "RightBack"
+          boundingObject Cylinder {
+            height 1.2
+            radius 0.05
+          }
+          physics Physics {
+            mass 1
+          }
+        }
+        Solid {
+          translation 0.575835 -0.320365 0.82432
+          rotation 0.2505629426418894 0.9351127859368108 0.2505639426416605 -1.6378353071795866
+          children [
+            Pose {
+              translation 0.12 4.11553e-08 -0.7
+              rotation 0.2505630054238121 -0.9351130202419241 -0.2505630054238121 1.6378353071795866
+              children [
+                Hinge2Joint {
+                  jointParameters HingeJointParameters {
+                    axis 0 1 0
+                  }
+                  jointParameters2 JointParameters {
+                  }
+                  endPoint Solid {
+                    children [
+                      Shape {
+                        appearance PBRAppearance {
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          height 0.1
+                          radius 0.19
+                        }
+                      }
+                    ]
+                    boundingObject Cylinder {
+                      height 0.1
+                      radius 0.19
+                    }
+                    physics Physics {
+                      mass 1
+                    }
+                  }
+                }
+              ]
+            }
+            Shape {
+              appearance PBRAppearance {
+                metalness 0
+              }
+              geometry Cylinder {
+                height 1.4
+                radius 0.05
+              }
+            }
+          ]
+          name "RightFront"
+          boundingObject Cylinder {
+            height 1.4
+            radius 0.05
+          }
+          physics Physics {
+            mass 1
+          }
+        }
+        Solid {
+          translation -0.531621 -0.256909 -0.830468
+          rotation -0.2505620682052593 0.9351132545462785 0.25056306820553154 1.6378353071795866
+          children [
+            Pose {
+              translation 0 -0.00830075 -0.585622
+              rotation 1 0 0 0.5235989999999997
+              children [
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                  }
+                  endPoint Solid {
+                    translation 0 0 0.23
+                    rotation 1 0 0 0
+                    children [
+                      Pose {
+                        translation 0.11 -0.0526797 0.48124
+                        rotation 2.2710799999995722e-07 -0.9999999999998117 -5.700709999998926e-07 1.5708
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 0 1
+                            }
+                            endPoint Solid {
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    metalness 0
+                                  }
+                                  geometry Cylinder {
+                                    height 0.1
+                                    radius 0.19
+                                  }
+                                }
+                              ]
+                              name "solid(1)"
+                              boundingObject Cylinder {
+                                height 0.1
+                                radius 0.19
+                              }
+                              physics Physics {
+                                mass 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                      Pose {
+                        translation 0.11 -0.0526794 -0.56876
+                        rotation 2.2710799999995722e-07 -0.9999999999998117 -5.700709999998926e-07 1.5708
+                        children [
+                          Hinge2Joint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                            }
+                            jointParameters2 JointParameters {
+                            }
+                            endPoint Solid {
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    metalness 0
+                                  }
+                                  geometry Cylinder {
+                                    height 0.1
+                                    radius 0.19
+                                  }
+                                }
+                              ]
+                              boundingObject Cylinder {
+                                height 0.1
+                                radius 0.19
+                              }
+                              physics Physics {
+                                mass 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          height 1.2
+                          radius 0.05
+                        }
+                      }
+                    ]
+                    boundingObject Cylinder {
+                      height 1.2
+                      radius 0.05
+                    }
+                    physics Physics {
+                    }
+                  }
+                }
+              ]
+            }
+            Shape {
+              appearance PBRAppearance {
+                metalness 0
+              }
+              geometry Cylinder {
+                height 1.2
+                radius 0.05
+              }
+            }
+          ]
+          name "LeftBack"
+          boundingObject Cylinder {
+            height 1.2
+            radius 0.05
+          }
+          physics Physics {
+            mass 1
+          }
+        }
+        Solid {
+          translation 0.575835 -0.320365 -0.82432
+          rotation -0.2505630054238121 -0.9351130202419241 -0.2505630054238121 1.6378353071795866
+          children [
+            Pose {
+              translation -0.12 4.11553e-08 -0.7
+              rotation -0.25056300542381216 0.9351130202419243 0.25056300542381216 -1.6378353071795866
+              children [
+                Hinge2Joint {
+                  jointParameters HingeJointParameters {
+                    axis 0 1 0
+                  }
+                  jointParameters2 JointParameters {
+                  }
+                  endPoint Solid {
+                    children [
+                      Shape {
+                        appearance PBRAppearance {
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          height 0.1
+                          radius 0.19
+                        }
+                      }
+                    ]
+                    boundingObject Cylinder {
+                      height 0.1
+                      radius 0.19
+                    }
+                    physics Physics {
+                      mass 1
+                    }
+                  }
+                }
+              ]
+            }
+            Shape {
+              appearance PBRAppearance {
+                metalness 0
+              }
+              geometry Cylinder {
+                height 1.4
+                radius 0.05
+              }
+            }
+          ]
+          name "LeftFront"
+          boundingObject Cylinder {
+            height 1.4
+            radius 0.05
+          }
+          physics Physics {
+            mass 1
+          }
+        }
+        Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Cylinder {
+            height 1.6
+            radius 0.05
+          }
+        }
+      ]
+      name "WheelSystem"
+      boundingObject Cylinder {
+        height 1.6
+        radius 0.05
+      }
+      physics Physics {
+        mass 1
+      }
+    }
     Solid {
       translation 0 0.5 0.68
       children [
-        Transform {
+        Pose {
           translation 0 0 0.15
           children [
             Shape {
               appearance PBRAppearance {
+                baseColor 0.7 0.7 0.7
                 metalness 0
               }
               geometry Cylinder {
@@ -450,6 +823,7 @@ Robot {
         }
         Shape {
           appearance PBRAppearance {
+            baseColor 0.7 0.7 0.7
             metalness 0
           }
           geometry Cylinder {
@@ -462,8 +836,6 @@ Robot {
       boundingObject Cylinder {
         height 1.1
         radius 0.04
-      }
-      physics Physics {
       }
     }
     LED {
@@ -497,6 +869,7 @@ Robot {
       children [
         Shape {
           appearance PBRAppearance {
+            baseColor 0.7 0.7 0.7
             metalness 0
           }
           geometry Capsule {
@@ -511,14 +884,13 @@ Robot {
         radius 0.11
         subdivision 16
       }
-      physics Physics {
-      }
     }
     Solid {
       translation 0.97 0 0.78
       children [
         Shape {
           appearance PBRAppearance {
+            baseColor 0.7 0.7 0.7
             metalness 0
           }
           geometry Cylinder {
@@ -531,8 +903,6 @@ Robot {
       boundingObject Cylinder {
         height 0.9
         radius 0.09
-      }
-      physics Physics {
       }
     }
     Solid {
@@ -558,8 +928,6 @@ Robot {
       name "solarTriangleFront"
       boundingObject Box {
         size 2.2 3.1 0.1
-      }
-      physics Physics {
       }
     }
     Solid {
@@ -587,8 +955,6 @@ Robot {
       boundingObject Box {
         size 1.75 0.86 0.1
       }
-      physics Physics {
-      }
     }
     Solid {
       translation 0.91305 -1.1074 0.3
@@ -614,8 +980,6 @@ Robot {
       name "solarPanelSideFrontRight"
       boundingObject Box {
         size 1.75 0.86 0.1
-      }
-      physics Physics {
       }
     }
     Solid {
@@ -643,8 +1007,6 @@ Robot {
       boundingObject Box {
         size 1.75 0.85 0.1
       }
-      physics Physics {
-      }
     }
     Solid {
       translation -0.535016 -2.16309 0.3
@@ -670,8 +1032,6 @@ Robot {
       name "solarPanelSideBackRight"
       boundingObject Box {
         size 1.75 0.85 0.1
-      }
-      physics Physics {
       }
     }
     Solid {
@@ -699,8 +1059,6 @@ Robot {
       boundingObject Box {
         size 0.9 3 0.1
       }
-      physics Physics {
-      }
     }
     Solid {
       translation 0.95 0 0.15
@@ -712,6 +1070,7 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColor 1 0.8 0
                 metalness 0
               }
               geometry Box {
@@ -727,6 +1086,7 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColor 1 0.8 0
                 metalness 0
               }
               geometry Box {
@@ -737,6 +1097,7 @@ Robot {
         }
         Shape {
           appearance PBRAppearance {
+            baseColor 1 0.8 0
             metalness 0
           }
           geometry Box {
@@ -748,13 +1109,12 @@ Robot {
       boundingObject Box {
         size 0.5 1.22 0.3
       }
-      physics Physics {
-      }
     }
     Solid {
       children [
         Shape {
           appearance PBRAppearance {
+            baseColor 1 0.8 0
             metalness 0
           }
           geometry Box {
@@ -766,11 +1126,10 @@ Robot {
       boundingObject Box {
         size 1.41 1.22 0.6
       }
-      physics Physics {
-      }
     }
   ]
   name "Spirit"
   physics Physics {
+    mass 1
   }
 }
