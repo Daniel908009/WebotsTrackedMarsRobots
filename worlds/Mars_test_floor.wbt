@@ -19,8 +19,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.13466621136949494 0.06888730748258583 -0.9884935762983927 2.337091858968105
-  position 3.654598386026518 3.9827526170832432 2.5831928138849474
+  orientation -0.12914464222485203 0.0030295838420663556 0.9916211388460608 3.4038029714190396
+  position 15.724123867871112 4.958613296950485 5.23276609584077
   follow "Spirit:mainBody"
 }
 TexturedBackground {
@@ -29,7 +29,7 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 Robot {
-  translation 0 -7.92 0.5
+  translation -14.2 -13.35 0.5
   children [
     DistanceSensor {
       translation 0.79 -0.44 0.01
@@ -118,12 +118,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.9801402180460073 0.14022305179859723 -0.14022356689591517 1.5908582920075471
+          rotation 0.4928535631938353 -0.6152611576800198 0.6152634176492068 2.2257673014501753
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.9801402180460073 0.14022305179859723 -0.14022356689591517 1.5908582920075471
+          rotation 0.4928535631938353 -0.6152611576800198 0.6152634176492068 2.2257673014501753
           radius 0.3
         }
         Shape {
@@ -155,12 +155,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.7979215670531858 -0.42621581287101196 0.426217378446833 1.7946515961048215
+          rotation 0.5215559115885593 0.6033144938854069 -0.6033167099913794 2.1801091590239094
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.7979215670531858 -0.42621581287101196 0.426217378446833 1.7946515961048215
+          rotation 0.5215559115885593 0.6033144938854069 -0.6033167099913794 2.1801091590239094
           radius 0.3
         }
         Shape {
@@ -206,10 +206,10 @@ Robot {
   name "Tracked Rover 1"
   physics Physics {
   }
-  controller "mars_rover_controller"
+  controller "<none>"
 }
 Robot {
-  translation 0.1 4.66 0.6
+  translation -14.23 -10.78 0.6
   children [
     DistanceSensor {
       translation 0.79 -0.44 0.01
@@ -298,12 +298,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.7631126693352613 -0.45697785492390786 0.45697953346857445 1.8379151293424119
+          rotation 0.6665491824885038 -0.527119600332155 0.5271215365260429 1.965753516162287
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.7631126693352613 -0.45697785492390786 0.45697953346857445 1.8379151293424119
+          rotation 0.6665491824885038 -0.527119600332155 0.5271215365260429 1.965753516162287
           radius 0.3
         }
         Shape {
@@ -335,12 +335,12 @@ Robot {
       children [
         TrackWheel {
           position -0.5 0
-          rotation 0.9825404064369961 -0.13155649463477828 0.13155697791463572 1.5884128986742723
+          rotation 0.6878365553766185 -0.5132635471713095 0.5132654325324791 1.9365643907775443
           radius 0.3
         }
         TrackWheel {
           position 0.5 0
-          rotation 0.9825404064369961 -0.13155649463477828 0.13155697791463572 1.5884128986742723
+          rotation 0.6878365553766185 -0.5132635471713095 0.5132654325324791 1.9365643907775443
           radius 0.3
         }
         Shape {
@@ -386,7 +386,7 @@ Robot {
   name "Tracked Rover 2"
   physics Physics {
   }
-  controller "mars_rover_controller"
+  controller "<none>"
 }
 Floor {
   size 30 30
@@ -455,12 +455,19 @@ Robot {
                         children [
                           HingeJoint {
                             jointParameters HingeJointParameters {
-                              axis 0 0 1
+                              axis 0 0 -1
                             }
+                            device [
+                              RotationalMotor {
+                                name "centerMovementRight"
+                              }
+                            ]
                             endPoint Solid {
+                              rotation 0 0 -1 0
                               children [
                                 Shape {
                                   appearance PBRAppearance {
+                                    baseColor 0.2 0.2 0.2
                                     metalness 0
                                   }
                                   geometry Cylinder {
@@ -490,11 +497,26 @@ Robot {
                               axis 0 1 0
                             }
                             jointParameters2 JointParameters {
+                              axis 0 0 -1
                             }
+                            device [
+                              PositionSensor {
+                                name "PSbackTurnRight"
+                              }
+                              RotationalMotor {
+                                name "backTurnRight"
+                              }
+                            ]
+                            device2 [
+                              RotationalMotor {
+                                name "backMovementRight"
+                              }
+                            ]
                             endPoint Solid {
                               children [
                                 Shape {
                                   appearance PBRAppearance {
+                                    baseColor 0.2 0.2 0.2
                                     metalness 0
                                   }
                                   geometry Cylinder {
@@ -516,6 +538,7 @@ Robot {
                       }
                       Shape {
                         appearance PBRAppearance {
+                          baseColor 0.7 0.7 0.7
                           metalness 0
                         }
                         geometry Cylinder {
@@ -536,6 +559,7 @@ Robot {
             }
             Shape {
               appearance PBRAppearance {
+                baseColor 0.7 0.7 0.7
                 metalness 0
               }
               geometry Cylinder {
@@ -567,10 +591,24 @@ Robot {
                   }
                   jointParameters2 JointParameters {
                   }
+                  device [
+                    PositionSensor {
+                      name "PSfrontTurnRight"
+                    }
+                    RotationalMotor {
+                      name "frontTurnRight"
+                    }
+                  ]
+                  device2 [
+                    RotationalMotor {
+                      name "frontMovementRight"
+                    }
+                  ]
                   endPoint Solid {
                     children [
                       Shape {
                         appearance PBRAppearance {
+                          baseColor 0.2 0.2 0.2
                           metalness 0
                         }
                         geometry Cylinder {
@@ -592,6 +630,7 @@ Robot {
             }
             Shape {
               appearance PBRAppearance {
+                baseColor 0.7 0.7 0.7
                 metalness 0
               }
               geometry Cylinder {
@@ -630,12 +669,19 @@ Robot {
                         children [
                           HingeJoint {
                             jointParameters HingeJointParameters {
-                              axis 0 0 1
+                              axis 0 0 -1
                             }
+                            device [
+                              RotationalMotor {
+                                name "centerMovementLeft"
+                              }
+                            ]
                             endPoint Solid {
+                              rotation 0 0 -1 0
                               children [
                                 Shape {
                                   appearance PBRAppearance {
+                                    baseColor 0.2 0.2 0.2
                                     metalness 0
                                   }
                                   geometry Cylinder {
@@ -665,11 +711,26 @@ Robot {
                               axis 0 1 0
                             }
                             jointParameters2 JointParameters {
+                              axis 0 0 -1
                             }
+                            device [
+                              PositionSensor {
+                                name "PSbackTurnLeft"
+                              }
+                              RotationalMotor {
+                                name "backTurnLeft"
+                              }
+                            ]
+                            device2 [
+                              RotationalMotor {
+                                name "backMovementLeft"
+                              }
+                            ]
                             endPoint Solid {
                               children [
                                 Shape {
                                   appearance PBRAppearance {
+                                    baseColor 0.2 0.2 0.2
                                     metalness 0
                                   }
                                   geometry Cylinder {
@@ -691,6 +752,7 @@ Robot {
                       }
                       Shape {
                         appearance PBRAppearance {
+                          baseColor 0.7 0.7 0.7
                           metalness 0
                         }
                         geometry Cylinder {
@@ -711,6 +773,7 @@ Robot {
             }
             Shape {
               appearance PBRAppearance {
+                baseColor 0.7 0.7 0.7
                 metalness 0
               }
               geometry Cylinder {
@@ -742,10 +805,24 @@ Robot {
                   }
                   jointParameters2 JointParameters {
                   }
+                  device [
+                    PositionSensor {
+                      name "PSfrontTurnLeft"
+                    }
+                    RotationalMotor {
+                      name "frontTurnLeft"
+                    }
+                  ]
+                  device2 [
+                    RotationalMotor {
+                      name "frontMovementLeft"
+                    }
+                  ]
                   endPoint Solid {
                     children [
                       Shape {
                         appearance PBRAppearance {
+                          baseColor 0.2 0.2 0.2
                           metalness 0
                         }
                         geometry Cylinder {
@@ -767,6 +844,7 @@ Robot {
             }
             Shape {
               appearance PBRAppearance {
+                baseColor 0.7 0.7 0.7
                 metalness 0
               }
               geometry Cylinder {
@@ -786,6 +864,7 @@ Robot {
         }
         Shape {
           appearance PBRAppearance {
+            baseColor 0.7 0.7 0.7
             metalness 0
           }
           geometry Cylinder {
@@ -914,11 +993,19 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
+                textureTransform TextureTransform {
+                  scale 3 3
+                }
               }
               geometry Mesh {
                 url [
-                  "../shapes/triangle.obj"
+                  "../shapes/triangleFix.obj"
                 ]
               }
             }
@@ -940,11 +1027,16 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
               }
               geometry Mesh {
                 url [
-                  "../shapes/sidePanel.obj"
+                  "../shapes/sidePanelFix.obj"
                 ]
               }
             }
@@ -966,11 +1058,16 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
               }
               geometry Mesh {
                 url [
-                  "../shapes/sidePanel.obj"
+                  "../shapes/sidePanelFix.obj"
                 ]
               }
             }
@@ -992,11 +1089,16 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
               }
               geometry Mesh {
                 url [
-                  "../shapes/sidePanel.obj"
+                  "../shapes/sidePanelFix.obj"
                 ]
               }
             }
@@ -1018,11 +1120,16 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
               }
               geometry Mesh {
                 url [
-                  "../shapes/sidePanel.obj"
+                  "../shapes/sidePanelFix.obj"
                 ]
               }
             }
@@ -1044,11 +1151,16 @@ Robot {
           children [
             Shape {
               appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../solarpanels.png"
+                  ]
+                }
                 metalness 0
               }
               geometry Mesh {
                 url [
-                  "../shapes/backpanel.obj"
+                  "../shapes/backpanelFix.obj"
                 ]
               }
             }
@@ -1132,4 +1244,5 @@ Robot {
   physics Physics {
     mass 1
   }
+  controller "spirit_rover_controller"
 }
