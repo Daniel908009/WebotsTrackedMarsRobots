@@ -6,7 +6,7 @@ coordinator = Supervisor()
 timestep = int(coordinator.getBasicTimeStep())
 next_target_time = 0
 target_interval = 15.0
-unassigned_targets = [(6,0), (6,0), (6,0), (6,0)] # template rock spawn position 
+unassigned_targets = [(6,0)] # template rock spawn position 
 registered_rovers = {}
 stopped_rovers = []
 maximumTargetsPerRover = 3
@@ -14,8 +14,41 @@ rocks = {}
 emitter = coordinator.getDevice("emitter")
 receiver = coordinator.getDevice("receiver")
 receiver.enable(timestep)
+
+terrainGrid = coordinator.getFromDef("GROUNDGRID")
+#print(f"terrainGrid: {terrainGrid}")
+heightField = terrainGrid.getField("height")
+#print(f"heightField: {heightField}")
+x_dim = terrainGrid.getField("xDimension").getSFInt32()
+z_dim = terrainGrid.getField("yDimension").getSFInt32()
+#print(f"z_dim: {z_dim}")
+x_spacing = terrainGrid.getField("xSpacing").getSFFloat()
+z_spacing = terrainGrid.getField("ySpacing").getSFFloat()
+heights = [heightField.getMFFloat(i) for i in range(heightField.getCount())]
+
+
+
 rockNumber = 0
-safetyDistance = 8
+safetyDistance = 10
+
+def GetHeightAtPosition(x, z):
+    gx = (x + (x_dim - 1) * x_spacing / 2) / x_spacing
+    gz = (z + (z_dim - 1) * z_spacing / 2) / z_spacing
+    x0 = int(gx)
+    z0 = int(gz)
+    x1 = x0 + 1
+    z1 = z0 + 1
+    if x0 < 0 or x1 >= x_dim or z0 < 0 or z1 >= z_dim:
+        return 0.0
+    h00 = heights[x0 + z0 * x_dim]
+    h10 = heights[x1 + z0 * x_dim]
+    h01 = heights[x0 + z1 * x_dim]
+    h11 = heights[x1 + z1 * x_dim]
+    tx = gx - x0
+    tz = gz - z0
+    h0 = h00 * (1 - tx) + h10 * tx
+    h1 = h01 * (1 - tx) + h11 * tx
+    return h0 * (1 - tz) + h1 * tz
 
 def UpdateStoppedList():
     for i in range(len(registered_rovers) - 1, -1, -1):
@@ -86,7 +119,7 @@ def SpawnRock(x, y):
         rock_string = rock_string.replace("TemplateRock", f"Rock_{rockNumber}")
         root.getField("children").importMFNodeFromString(-1, rock_string)
         new_rock = coordinator.getFromDef(f"Rock_{rockNumber}")
-        new_rock.getField("translation").setSFVec3f([x, y, 0])
+        new_rock.getField("translation").setSFVec3f([x, y, GetHeightAtPosition(x, y)])
         new_rock.getField("name").setSFString(f"Rock_{rockNumber}")
         rockNumber += 1
         rocks[f"Rock_{x}_{y}"] = new_rock
