@@ -6,7 +6,7 @@ coordinator = Supervisor()
 timestep = int(coordinator.getBasicTimeStep())
 next_target_time = 0
 target_interval = 15.0
-unassigned_targets = [(6,0)] # template rock spawn position 
+unassigned_targets = [(15,27)] # template rock coordinates 
 registered_rovers = {}
 stopped_rovers = []
 maximumTargetsPerRover = 3
@@ -29,26 +29,55 @@ heights = [heightField.getMFFloat(i) for i in range(heightField.getCount())]
 
 
 rockNumber = 0
+maxRockNumber = 20
 safetyDistance = 10
+maxTargetDistance = 40
 
 def GetHeightAtPosition(x, z):
-    gx = (x + (x_dim - 1) * x_spacing / 2) / x_spacing
-    gz = (z + (z_dim - 1) * z_spacing / 2) / z_spacing
-    x0 = int(gx)
-    z0 = int(gz)
-    x1 = x0 + 1
-    z1 = z0 + 1
-    if x0 < 0 or x1 >= x_dim or z0 < 0 or z1 >= z_dim:
-        return 0.0
-    h00 = heights[x0 + z0 * x_dim]
-    h10 = heights[x1 + z0 * x_dim]
-    h01 = heights[x0 + z1 * x_dim]
-    h11 = heights[x1 + z1 * x_dim]
-    tx = gx - x0
-    tz = gz - z0
-    h0 = h00 * (1 - tx) + h10 * tx
-    h1 = h01 * (1 - tx) + h11 * tx
-    return h0 * (1 - tz) + h1 * tz
+    x_index = int(x / x_spacing)
+    z_index = int(z / z_spacing)
+    #print(f"x_spacing: {x_spacing}, z_spacing: {z_spacing}, x_index: {x_index}, z_index: {z_index}, x_dim: {x_dim}, z_dim: {z_dim}")
+
+    #if 0 <= x_index < x_dim and 0 <= z_index < z_dim:
+    #height_index = z_index * z_dim + x_index
+    averageHeight = 0.0
+    # position of the index point in the real world
+    x_pos = x_index * x_spacing
+    z_pos = z_index * z_spacing
+    print(f"x_pos: {x_pos}, z_pos: {z_pos}              -------------------------------------------------------------------")
+    # height of the index point
+    height = heights[z_index * x_dim + x_index]
+    #print(f"height: {height}")
+    # height of the next z index point to the right
+    if z_index + 1 < z_dim:
+        height_right = heights[(z_index + 1) * x_dim + x_index]
+        #print(f"height_right: {height_right}")
+        # finding out how far along is the point between the two z index points and calculating the height at that point
+        z_ratio = (z - z_pos) / z_spacing
+        averageHeight = height + (height_right - height) * z_ratio
+        #print(f"z_ratio: {z_ratio}, averageHeight: {averageHeight}")
+    # height of the next x index point below
+    if x_index + 1 < x_dim:
+        height_below = heights[z_index * x_dim + (x_index + 1)]
+        #print(f"height_below: {height_below}")
+        # finding out how far along is the point between the two x index points and calculating the height at that point
+        x_ratio = (x - x_pos) / x_spacing
+        averageHeight = averageHeight + (height_below - averageHeight) * x_ratio
+        #print(f"x_ratio: {x_ratio}, averageHeight: {averageHeight}")
+    # height of the next x and z index point diagonally, points x_pos and z_pos are the top left corner of the square formed by the four index points, so we need to find the height of the bottom right corner
+    # DO LATER
+    
+    #if x_index + 1 < x_dim and z_index + 1 < z_dim:
+    #        height_diagonal = heights[(z_index + 1) * x_dim + (x_index + 1)]
+    #        #print(f"height_diagonal: {height_diagonal}")
+    #        # finding out how far along is the point between the two diagonal index points and calculating the height at that point
+    #        x_ratio = (x - x_pos) / x_spacing
+    #        z_ratio = (z - z_pos) / z_spacing
+    #        averageHeight = averageHeight + (height_diagonal - averageHeight) * ((x_ratio + z_ratio) / 4)
+            #print(f"x_ratio: {x_ratio}, z_ratio: {z_ratio}, averageHeight: {averageHeight}")
+    
+    #height_index = x_index * z_dim + z_index
+    return averageHeight
 
 def UpdateStoppedList():
     for i in range(len(registered_rovers) - 1, -1, -1):
@@ -135,9 +164,22 @@ while coordinator.step(timestep) != -1:
         elif task == "complete":
             #print(f"Rover {roverName} has completed its task. Coordinator")
             target_x, target_y = tuple(map(float, message.split(',')[2:]))
-            if f"Rock_{target_x}_{target_y}" in rocks:
-                rocks[f"Rock_{target_x}_{target_y}"].remove()
-                del rocks[f"Rock_{target_x}_{target_y}"]
+            #print(f"Removing rock at coordinates: ({target_x}, {target_y})")
+            #print(f"Rocks dictionary before removal: {rocks}")
+            #print(f"Rocks dictionary keys: {list(rocks.keys())}")
+            if f"Rock_{int(target_x)}_{int(target_y)}" in rocks:
+                #print(f"Removing rock: Rock_{int(target_x)}_{int(target_y)}")
+                #print(f"Rock object: {rocks[f'Rock_{int(target_x)}_{int(target_y)}']}")
+
+                parent = rocks[f"Rock_{int(target_x)}_{int(target_y)}"].getParentNode()
+                if parent is not None:
+                    parent.getField("children").removeMF(parent.getField("children").getCount() - 1)
+
+                #rocks[f"Rock_{int(target_x)}_{int(target_y)}"].remove()
+                
+                #print('Rocks values after removal: ', list(rocks.values()))
+                del rocks[f"Rock_{int(target_x)}_{int(target_y)}"]
+                #print('Rocks dictionary after removal: ', rocks)
             registered_rovers[roverName]["status"] = "available"
             registered_rovers[roverName]["targets"].remove((target_x, target_y))
         elif task == "positionUpdate":
@@ -155,10 +197,19 @@ while coordinator.step(timestep) != -1:
         elif task == "available":
             registered_rovers[roverName]["status"] = "available"
         receiver.nextPacket()
-    if coordinator.getTime() >= next_target_time and len(unassigned_targets) < 8:
-        target = (random.uniform(-10, 10), random.uniform(-10, 10))
+    if coordinator.getTime() >= next_target_time and len(unassigned_targets) < 8 and (maxRockNumber == 0 or rockNumber < maxRockNumber):
+        target = (random.uniform(10, maxTargetDistance), random.uniform(10, maxTargetDistance))
+
+        #just for testing
+        target = (22, 0)
+
+        if f"Rock_{int(target[0])}_{int(target[1])}" in rocks:
+            continue
+
+        print(f"Spawning rock number {rockNumber}")
+
         SpawnRock(target[0], target[1])
-        unassigned_targets.append(target)
+        unassigned_targets.append((target[0], target[1]))
         next_target_time += target_interval
     if len(unassigned_targets) > 0 and frameCount > 1:
         target = unassigned_targets[0]

@@ -19,8 +19,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.08356998645184337 0.06491993570929504 -0.9943849653489034 0.7353921028872106
-  position -19.615525201711815 26.934067150342287 -36.03497952862082
+  orientation -0.26585389763849904 0.02272599181735356 0.9637454199145832 3.1249697865369996
+  position 76.9849574384182 18.316795850994062 22.976177250720987
   follow "Spirit:mainBody"
 }
 TexturedBackground {
@@ -29,7 +29,7 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 Robot {
-  translation -14.2 -13.5 -37.59
+  translation 4.02 10.57 -18.11
   children [
     DistanceSensor {
       translation 0.79 -0.44 0.01
@@ -209,7 +209,7 @@ Robot {
   controller "<none>"
 }
 Robot {
-  translation -14.23 -10.78 -37.59
+  translation 3.46 14.95 -18.11
   children [
     DistanceSensor {
       translation 0.79 -0.44 0.01
@@ -401,7 +401,7 @@ Robot {
   supervisor TRUE
 }
 DEF TemplateRock Solid {
-  translation 6 0 -0.03
+  translation 15 27 -19.21
   children [
     Shape {
       appearance PBRAppearance {
@@ -423,7 +423,7 @@ DEF TemplateRock Solid {
   }
 }
 Robot {
-  translation -0.173163 -0.586437 -39.73
+  translation 15.6868 19.0436 -18.11
   children [
     Solid {
       rotation 1 0 0 1.5708
@@ -440,7 +440,7 @@ Robot {
                   jointParameters HingeJointParameters {
                   }
                   endPoint Solid {
-                    translation 0 0 0.23
+                    translation 0 1.0408340855860843e-17 0.22999999999999984
                     rotation 1 0 0 0
                     children [
                       Pose {
@@ -654,7 +654,7 @@ Robot {
                   jointParameters HingeJointParameters {
                   }
                   endPoint Solid {
-                    translation 0 0 0.23
+                    translation 0 -1.734723475976807e-18 0.23000000000000076
                     rotation 1 0 0 0
                     children [
                       Pose {
@@ -1241,7 +1241,7 @@ Robot {
   controller "spirit_rover_controller"
 }
 Robot {
-  translation -0.073163 8.2336 -40.69
+  translation 15.9268 8.2336 -17.18
   children [
     Solid {
       rotation 1 0 0 1.5708
@@ -2059,7 +2059,6 @@ Robot {
   controller "spirit_rover_controller"
 }
 Solid {
-  translation -650 -812.5 0
   children [
     Shape {
       appearance Soil {
